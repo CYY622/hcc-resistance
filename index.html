@@ -692,7 +692,7 @@
 
         <div class="action-row">
             <div class="btn-group">
-                <button type="button" class="btn btn-sm btn-ghost" onclick="fillExample('sample6')">填入表格样本（第 6 例）</button>
+                <button type="button" class="btn btn-sm btn-ghost" onclick="fillExample('sample')">填入表格样本</button>
                 <button type="button" class="btn btn-sm btn-ghost" onclick="fillExample('mockHigh')">填入模拟高危测试</button>
             </div>
             <div class="btn-group">
@@ -799,7 +799,6 @@
 </div>
 
 <script>
-    // 核心参数配置区（后续如需调整标题、截距项、系数或分层界值，直接修改此处即可）
     const CONFIG = {
         pageTitle: "肝癌靶免耐药风险预测工具 V1.0",
         intercept: -1.1210604,
@@ -817,17 +816,16 @@
     const VARS = ["nlr", "plr", "alb", "tc", "tbil", "ua"];
 
     const META = [
-        { key: "nlr",  label: "NLR",           unit: "比值",   refLow: null, refHigh: null, isExt: (v) => v <= 0 || v > 50,     extMsg: "超出常见范围 (0–50)" },
-        { key: "plr",  label: "PLR",           unit: "比值",   refLow: null, refHigh: null, isExt: (v) => v <= 0 || v > 1500,   extMsg: "超出常见范围 (0–1500)" },
-        { key: "alb",  label: "白蛋白 ALB",    unit: "g/L",    refLow: 40.0, refHigh: 55.0, isExt: (v) => v < 10 || v > 70,     extMsg: "超出常见范围 (10–70 g/L)" },
-        { key: "tc",   label: "总胆固醇 TC",   unit: "mmol/L", refLow: null, refHigh: 5.2,  isExt: (v) => v <= 0 || v > 15,     extMsg: "超出常见范围 (0–15 mmol/L)" },
-        { key: "tbil", label: "总胆红素 TBIL", unit: "μmol/L", refLow: 3.4,  refHigh: 20.5, isExt: (v) => v <= 0 || v > 500,    extMsg: "超出常见范围 (0–500 μmol/L)" },
-        { key: "ua",   label: "尿酸 UA",       unit: "μmol/L", refLow: 150,  refHigh: 420,  isExt: (v) => v <= 0 || v > 1200,   extMsg: "超出常见范围 (0–1200 μmol/L)" }
+        { key: "nlr",  label: "NLR",           unit: "比值",   isExt: (v) => v <= 0 || v > 50,     extMsg: "超出常见范围 (0–50)" },
+        { key: "plr",  label: "PLR",           unit: "比值",   isExt: (v) => v <= 0 || v > 1500,   extMsg: "超出常见范围 (0–1500)" },
+        { key: "alb",  label: "白蛋白 ALB",    unit: "g/L",    isExt: (v) => v < 10 || v > 70,     extMsg: "超出常见范围 (10–70 g/L)" },
+        { key: "tc",   label: "总胆固醇 TC",   unit: "mmol/L", isExt: (v) => v <= 0 || v > 15,     extMsg: "超出常见范围 (0–15 mmol/L)" },
+        { key: "tbil", label: "总胆红素 TBIL", unit: "μmol/L", isExt: (v) => v <= 0 || v > 500,    extMsg: "超出常见范围 (0–500 μmol/L)" },
+        { key: "ua",   label: "尿酸 UA",       unit: "μmol/L", isExt: (v) => v <= 0 || v > 1200,   extMsg: "超出常见范围 (0–1200 μmol/L)" }
     ];
 
     const EXAMPLES = {
-        // 来自上传表格 Sheet1 第 6 例（Responders = 1）
-        sample6: {
+        sample: {
             nlr: 6.50,
             plr: 150.00,
             alb: 27.6,
@@ -835,7 +833,6 @@
             tbil: 39.9,
             ua: 238.7
         },
-        // 仅用于预览高危红色状态界面的模拟测试数据
         mockHigh: {
             nlr: 18.00,
             plr: 520.00,
