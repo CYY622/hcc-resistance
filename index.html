@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>肝癌靶免耐药风险预测工具 V1.0</title>
+    <title>HCC Targeted-Immunotherapy Resistance Risk Prediction Tool V1.0</title>
     <style>
         :root {
             --primary: #1e3a5f;
@@ -35,7 +35,7 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             background: var(--bg-page);
             color: var(--text-main);
             margin: 0;
@@ -608,96 +608,96 @@
 <body>
 <div class="page-shell">
     <div class="hero-box">
-        <h1 id="page-title">肝癌靶免耐药风险预测工具 V1.0</h1>
-        <div class="hero-sub">基于 NLR、PLR、ALB、TC、TBIL 与 UA 六项常规实验室指标的靶免治疗耐药风险预测与高低危分层研究工具</div>
-        <span class="badge badge-info">临床科研工具 · 非临床诊断系统</span>
+        <h1 id="page-title">HCC Targeted-Immunotherapy Resistance Risk Prediction Tool V1.0</h1>
+        <div class="hero-sub">A research tool for predicting targeted-immunotherapy resistance risk and high/low-risk stratification using six routine laboratory biomarkers: NLR, PLR, ALB, TC, TBIL, and UA</div>
+        <span class="badge badge-info">Clinical Research Tool · Not for Clinical Diagnosis</span>
     </div>
 
     <div class="divider"></div>
 
     <div class="input-panel">
-        <div class="mod-title">六项模型特征输入</div>
+        <div class="mod-title">Input of Six Model Features</div>
 
         <details class="helper-box" id="raw-helper">
-            <summary>没有现成的 NLR / PLR？点此展开“血常规比值自动换算”（可选）</summary>
+            <summary>No pre-calculated NLR / PLR? Click to expand "CBC Ratio Auto-Calculator" (Optional)</summary>
             <div class="helper-inner">
                 <div class="helper-grid">
                     <div class="field">
-                        <label for="raw-neu">中性粒细胞 NEU<span class="unit-tag">(×10⁹/L)</span></label>
-                        <input type="number" id="raw-neu" placeholder="例如：4.50" min="0" step="0.01">
+                        <label for="raw-neu">Neutrophils (NEU)<span class="unit-tag">(×10⁹/L)</span></label>
+                        <input type="number" id="raw-neu" placeholder="e.g., 4.50" min="0" step="0.01">
                     </div>
                     <div class="field">
-                        <label for="raw-lym">淋巴细胞 LYM<span class="unit-tag">(×10⁹/L)</span></label>
-                        <input type="number" id="raw-lym" placeholder="例如：1.50" min="0" step="0.01">
+                        <label for="raw-lym">Lymphocytes (LYM)<span class="unit-tag">(×10⁹/L)</span></label>
+                        <input type="number" id="raw-lym" placeholder="e.g., 1.50" min="0" step="0.01">
                     </div>
                     <div class="field">
-                        <label for="raw-plt">血小板 PLT<span class="unit-tag">(×10⁹/L)</span></label>
-                        <input type="number" id="raw-plt" placeholder="例如：180" min="0" step="1">
+                        <label for="raw-plt">Platelets (PLT)<span class="unit-tag">(×10⁹/L)</span></label>
+                        <input type="number" id="raw-plt" placeholder="e.g., 180" min="0" step="1">
                     </div>
                 </div>
                 <div class="helper-actions">
-                    <span class="helper-msg" id="helper-status">按 NLR = NEU / LYM、PLR = PLT / LYM 计算（需保证三项单位口径一致）。</span>
-                    <button type="button" class="btn btn-sm btn-accent" onclick="calcRatioFromCBC()">一键换算并填入</button>
+                    <span class="helper-msg" id="helper-status">Calculated as NLR = NEU / LYM and PLR = PLT / LYM (ensure consistent cell count units).</span>
+                    <button type="button" class="btn btn-sm btn-accent" onclick="calcRatioFromCBC()">Calculate &amp; Fill</button>
                 </div>
             </div>
         </details>
 
         <div class="input-grid">
             <div class="field" id="field-nlr">
-                <label for="in-nlr">NLR<span class="req-mark">*</span><span class="unit-tag">(中性粒/淋巴细胞比值)</span></label>
-                <input type="number" id="in-nlr" placeholder="例如：4.43（必填）" min="0" step="0.01" required>
-                <div class="field-err" id="err-nlr">必填项：请输入有效的非负数值</div>
-                <div class="field-extreme" id="ext-nlr">数值提醒：NLR 通常位于 0.1–50 之间，请核对录入值。</div>
+                <label for="in-nlr">NLR<span class="req-mark">*</span><span class="unit-tag">(Neutrophil-to-Lymphocyte Ratio)</span></label>
+                <input type="number" id="in-nlr" placeholder="e.g., 4.43 (Required)" min="0" step="0.01" required>
+                <div class="field-err" id="err-nlr">Required: Please enter a valid non-negative number</div>
+                <div class="field-extreme" id="ext-nlr">Range notice: NLR is typically between 0.1 and 50; please verify the input.</div>
             </div>
 
             <div class="field" id="field-plr">
-                <label for="in-plr">PLR<span class="req-mark">*</span><span class="unit-tag">(血小板/淋巴细胞比值)</span></label>
-                <input type="number" id="in-plr" placeholder="例如：120.0（必填）" min="0" step="0.01" required>
-                <div class="field-err" id="err-plr">必填项：请输入有效的非负数值</div>
-                <div class="field-extreme" id="ext-plr">数值提醒：PLR 通常低于 1500，请核对录入值。</div>
+                <label for="in-plr">PLR<span class="req-mark">*</span><span class="unit-tag">(Platelet-to-Lymphocyte Ratio)</span></label>
+                <input type="number" id="in-plr" placeholder="e.g., 120.0 (Required)" min="0" step="0.01" required>
+                <div class="field-err" id="err-plr">Required: Please enter a valid non-negative number</div>
+                <div class="field-extreme" id="ext-plr">Range notice: PLR is typically below 1500; please verify the input.</div>
             </div>
 
             <div class="field" id="field-alb">
-                <label for="in-alb">白蛋白 ALB<span class="req-mark">*</span><span class="unit-tag">(g/L)</span></label>
-                <input type="number" id="in-alb" placeholder="例如：35.0（必填）" min="0" step="0.1" required>
-                <div class="field-err" id="err-alb">必填项：请输入有效的非负数值</div>
-                <div class="field-extreme" id="ext-alb">数值提醒：ALB 通常位于 10–70 g/L，请核对单位是否为 g/L。</div>
+                <label for="in-alb">Albumin (ALB)<span class="req-mark">*</span><span class="unit-tag">(g/L)</span></label>
+                <input type="number" id="in-alb" placeholder="e.g., 35.0 (Required)" min="0" step="0.1" required>
+                <div class="field-err" id="err-alb">Required: Please enter a valid non-negative number</div>
+                <div class="field-extreme" id="ext-alb">Range notice: ALB is typically 10–70 g/L; please verify units are in g/L.</div>
             </div>
 
             <div class="field" id="field-tc">
-                <label for="in-tc">总胆固醇 TC<span class="req-mark">*</span><span class="unit-tag">(mmol/L)</span></label>
-                <input type="number" id="in-tc" placeholder="例如：3.90（必填）" min="0" step="0.01" required>
-                <div class="field-err" id="err-tc">必填项：请输入有效的非负数值</div>
-                <div class="field-extreme" id="ext-tc">数值提醒：TC 通常位于 0.5–15 mmol/L，请核对单位是否为 mmol/L。</div>
+                <label for="in-tc">Total Cholesterol (TC)<span class="req-mark">*</span><span class="unit-tag">(mmol/L)</span></label>
+                <input type="number" id="in-tc" placeholder="e.g., 3.90 (Required)" min="0" step="0.01" required>
+                <div class="field-err" id="err-tc">Required: Please enter a valid non-negative number</div>
+                <div class="field-extreme" id="ext-tc">Range notice: TC is typically 0.5–15 mmol/L; please verify units are in mmol/L.</div>
             </div>
 
             <div class="field" id="field-tbil">
-                <label for="in-tbil">总胆红素 TBIL<span class="req-mark">*</span><span class="unit-tag">(μmol/L)</span></label>
-                <input type="number" id="in-tbil" placeholder="例如：23.9（必填）" min="0" step="0.1" required>
-                <div class="field-err" id="err-tbil">必填项：请输入有效的非负数值</div>
-                <div class="field-extreme" id="ext-tbil">数值提醒：TBIL 大于 500 μmol/L，请核对单位是否为 μmol/L。</div>
+                <label for="in-tbil">Total Bilirubin (TBIL)<span class="req-mark">*</span><span class="unit-tag">(μmol/L)</span></label>
+                <input type="number" id="in-tbil" placeholder="e.g., 23.9 (Required)" min="0" step="0.1" required>
+                <div class="field-err" id="err-tbil">Required: Please enter a valid non-negative number</div>
+                <div class="field-extreme" id="ext-tbil">Range notice: TBIL exceeds 500 μmol/L; please verify units are in μmol/L.</div>
             </div>
 
             <div class="field" id="field-ua">
-                <label for="in-ua">尿酸 UA<span class="req-mark">*</span><span class="unit-tag">(μmol/L)</span></label>
-                <input type="number" id="in-ua" placeholder="例如：310.0（必填）" min="0" step="0.1" required>
-                <div class="field-err" id="err-ua">必填项：请输入有效的非负数值</div>
-                <div class="field-extreme" id="ext-ua">数值提醒：UA 通常位于 50–1200 μmol/L，请核对单位是否为 μmol/L。</div>
+                <label for="in-ua">Uric Acid (UA)<span class="req-mark">*</span><span class="unit-tag">(μmol/L)</span></label>
+                <input type="number" id="in-ua" placeholder="e.g., 310.0 (Required)" min="0" step="0.1" required>
+                <div class="field-err" id="err-ua">Required: Please enter a valid non-negative number</div>
+                <div class="field-extreme" id="ext-ua">Range notice: UA is typically 50–1200 μmol/L; please verify units are in μmol/L.</div>
             </div>
         </div>
 
         <div class="input-foot-note">
-            请确保所有指标采用与建模阶段一致的单位口径（ALB 为 g/L，TC 为 mmol/L，TBIL 与 UA 为 μmol/L）。极端数值仅触发核对提醒，不阻断模型计算。
+            Please ensure all inputs match the units used during model training (ALB in g/L, TC in mmol/L, TBIL and UA in μmol/L). Extreme values trigger verification notices only and do not block calculation.
         </div>
 
         <div class="action-row">
             <div class="btn-group">
-                <button type="button" class="btn btn-sm btn-ghost" onclick="fillExample('sample')">填入表格样本</button>
-                <button type="button" class="btn btn-sm btn-ghost" onclick="fillExample('mockHigh')">填入模拟高危测试</button>
+                <button type="button" class="btn btn-sm btn-ghost" onclick="fillExample('sample')">Load Sample Case</button>
+                <button type="button" class="btn btn-sm btn-ghost" onclick="fillExample('mockHigh')">Load Simulated High-Risk Case</button>
             </div>
             <div class="btn-group">
-                <button type="button" class="btn btn-ghost" onclick="clearAll()">清空重置</button>
-                <button type="button" class="btn btn-main" onclick="runEvaluation()">执行评估</button>
+                <button type="button" class="btn btn-ghost" onclick="clearAll()">Clear / Reset</button>
+                <button type="button" class="btn btn-main" onclick="runEvaluation()">Run Assessment</button>
             </div>
         </div>
     </div>
@@ -708,25 +708,25 @@
         <div class="core-two-col">
             <div class="prob-card">
                 <div>
-                    <div class="prob-top-label">预测概率（靶免耐药风险估计）</div>
+                    <div class="prob-top-label">Predicted Probability (Targeted-Immunotherapy Resistance Risk)</div>
                     <div class="prob-num" id="out-prob">0.00%</div>
                 </div>
                 <div class="prob-layers">
-                    <div><strong>1. 最终预测概率：</strong><span id="out-prob-line">0.00%</span>（原始值 <span id="out-prob-raw">0.0000</span>）</div>
-                    <div><strong>2. 风险分层界值：</strong><span id="out-cutoff-line">0.6561（65.61%）</span>为统计分层界值</div>
-                    <div><strong>3. 解释：</strong>本结果为多因素逻辑回归模型的统计学风险估计，不等同于临床疗效确诊。</div>
+                    <div><strong>1. Final Predicted Probability:</strong> <span id="out-prob-line">0.00%</span> (raw value <span id="out-prob-raw">0.0000</span>)</div>
+                    <div><strong>2. Risk Cutoff:</strong> <span id="out-cutoff-line">0.6561 (65.61%)</span> statistical stratification threshold</div>
+                    <div><strong>3. Interpretation:</strong> Statistical risk estimate from a multivariable logistic regression model; not a clinical confirmation of treatment response.</div>
                 </div>
             </div>
 
             <div class="risk-card tier-low" id="risk-card-box">
                 <div>
                     <div class="risk-head">
-                        <span class="risk-name" id="out-risk-title">当前分层：低危组</span>
-                        <span class="badge badge-ok" id="out-risk-badge">低于判定界值</span>
+                        <span class="risk-name" id="out-risk-title">Current Stratum: Low Risk</span>
+                        <span class="badge badge-ok" id="out-risk-badge">Below Cutoff</span>
                     </div>
 
                     <div class="gauge-wrap">
-                        <div style="font-size: 0.78rem; font-weight: 600; color: var(--text-sub);">当前预测概率在 0%–100% 风险区间中的位置</div>
+                        <div style="font-size: 0.78rem; font-weight: 600; color: var(--text-sub);">Position Within the 0%–100% Risk Probability Scale</div>
                         <div class="gauge-bar">
                             <div class="gauge-seg-low"></div>
                             <div class="gauge-seg-high"></div>
@@ -734,21 +734,21 @@
                             <div class="gauge-pin" id="out-gauge-pin" style="left: 10%;"></div>
                         </div>
                         <div class="gauge-labels">
-                            <span>0%（低危）</span>
-                            <span id="out-gauge-cut">界值：65.61%</span>
-                            <span>100%（高危）</span>
+                            <span>0% (Low Risk)</span>
+                            <span id="out-gauge-cut">Cutoff: 65.61%</span>
+                            <span>100% (High Risk)</span>
                         </div>
                     </div>
 
                     <div class="risk-details">
                         <div class="dist-box" id="out-risk-compare"></div>
                         <div id="out-risk-rule">
-                            <strong>判定规则：</strong>预测概率 ≥ 0.6561498（65.61%）判定为<strong>高危组</strong>；预测概率 &lt; 0.6561498 判定为<strong>低危组</strong>。
+                            <strong>Classification Rule:</strong> Predicted probability ≥ 0.6561498 (65.61%) is classified as <strong>High Risk</strong>; predicted probability &lt; 0.6561498 is classified as <strong>Low Risk</strong>.
                         </div>
                     </div>
                 </div>
                 <p class="caption-note" style="color: var(--text-sub); margin-top: 10px;">
-                    风险分层仅反映当前样本相对统计界值的位置，不等同于独立治疗调整依据。
+                    Risk stratification indicates the relative position against the statistical cutoff and should not be used as standalone guidance for modifying therapy.
                 </p>
             </div>
         </div>
@@ -756,41 +756,41 @@
         <div class="divider"></div>
 
         <div class="chart-card">
-            <div class="mod-title">六项特征对风险评分的贡献方向与幅度</div>
+            <div class="mod-title">Direction and Magnitude of Feature Contributions to Risk Score</div>
             <div class="svg-wrap" id="out-contrib-chart"></div>
             <p class="caption-note">
-                说明：红色柱体（正值）表示该特征推高预测风险，蓝色柱体（负值）表示该特征降低预测风险。
+                Note: Red bars (positive values) indicate features increasing predicted risk; blue bars (negative values) indicate features decreasing predicted risk.
             </p>
         </div>
 
         <div class="divider"></div>
 
-        <div class="mod-title">输入指标明细与核对提示</div>
+        <div class="mod-title">Input Biomarker Summary &amp; Verification Notices</div>
         <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
-                        <th>实验室指标</th>
-                        <th>输入值</th>
-                        <th>单位</th>
-                        <th>作用方向与常规核对提示</th>
+                        <th>Laboratory Biomarker</th>
+                        <th>Input Value</th>
+                        <th>Unit</th>
+                        <th>Effect Direction &amp; Verification Notice</th>
                     </tr>
                 </thead>
                 <tbody id="out-input-rows"></tbody>
             </table>
         </div>
         <p class="caption-note">
-            注：常规范围核对提示仅作录入校验参考，不改变模型最终计算结果。
+            Note: Typical range notices serve only as input verification reminders and do not alter the final model calculation.
         </p>
 
         <div class="bottom-collapses">
             <details class="collapse-card" id="collapse-info">
-                <summary>模型信息与使用限制</summary>
+                <summary>Model Information &amp; Limitations</summary>
                 <div class="collapse-body">
                     <ul>
-                        <li><strong>适用场景</strong>：肝细胞癌靶向联合免疫治疗耐药风险预测研究。</li>
-                        <li><strong>模型与界值口径</strong>：基于六项常规实验室指标构建的多因素逻辑回归模型，判定界值为 0.6561498（大于等于该界值归入高危组）。</li>
-                        <li><strong>使用限制</strong>：本工具仅用于临床科研展示与教学辅助评估，不能替代临床医师诊断、影像学疗效评价或个体化治疗决策。</li>
+                        <li><strong>Intended Context:</strong> Clinical research predicting resistance to combined targeted therapy and immunotherapy in hepatocellular carcinoma (HCC).</li>
+                        <li><strong>Model &amp; Threshold:</strong> Multivariable logistic regression model based on six routine laboratory biomarkers, with a high-risk classification cutoff of 0.6561498 (≥ cutoff classified as High Risk).</li>
+                        <li><strong>Limitations:</strong> This tool is designed solely for academic research presentation and educational reference. It must not replace clinical diagnosis, radiological response assessment, or individualized physician judgment.</li>
                     </ul>
                 </div>
             </details>
@@ -800,7 +800,7 @@
 
 <script>
     const CONFIG = {
-        pageTitle: "肝癌靶免耐药风险预测工具 V1.0",
+        pageTitle: "HCC Targeted-Immunotherapy Resistance Risk Prediction Tool V1.0",
         intercept: -1.1210604,
         cutoff: 0.6561498,
         coef: {
@@ -816,12 +816,12 @@
     const VARS = ["nlr", "plr", "alb", "tc", "tbil", "ua"];
 
     const META = [
-        { key: "nlr",  label: "NLR",           unit: "比值",   isExt: (v) => v <= 0 || v > 50,     extMsg: "超出常见范围 (0–50)" },
-        { key: "plr",  label: "PLR",           unit: "比值",   isExt: (v) => v <= 0 || v > 1500,   extMsg: "超出常见范围 (0–1500)" },
-        { key: "alb",  label: "白蛋白 ALB",    unit: "g/L",    isExt: (v) => v < 10 || v > 70,     extMsg: "超出常见范围 (10–70 g/L)" },
-        { key: "tc",   label: "总胆固醇 TC",   unit: "mmol/L", isExt: (v) => v <= 0 || v > 15,     extMsg: "超出常见范围 (0–15 mmol/L)" },
-        { key: "tbil", label: "总胆红素 TBIL", unit: "μmol/L", isExt: (v) => v <= 0 || v > 500,    extMsg: "超出常见范围 (0–500 μmol/L)" },
-        { key: "ua",   label: "尿酸 UA",       unit: "μmol/L", isExt: (v) => v <= 0 || v > 1200,   extMsg: "超出常见范围 (0–1200 μmol/L)" }
+        { key: "nlr",  label: "NLR",                    unit: "ratio",  isExt: (v) => v <= 0 || v > 50,     extMsg: "Outside typical range (0–50)" },
+        { key: "plr",  label: "PLR",                    unit: "ratio",  isExt: (v) => v <= 0 || v > 1500,   extMsg: "Outside typical range (0–1500)" },
+        { key: "alb",  label: "Albumin (ALB)",          unit: "g/L",    isExt: (v) => v < 10 || v > 70,     extMsg: "Outside typical range (10–70 g/L)" },
+        { key: "tc",   label: "Total Cholesterol (TC)", unit: "mmol/L", isExt: (v) => v <= 0 || v > 15,     extMsg: "Outside typical range (0–15 mmol/L)" },
+        { key: "tbil", label: "Total Bilirubin (TBIL)", unit: "μmol/L", isExt: (v) => v <= 0 || v > 500,    extMsg: "Outside typical range (0–500 μmol/L)" },
+        { key: "ua",   label: "Uric Acid (UA)",         unit: "μmol/L", isExt: (v) => v <= 0 || v > 1200,   extMsg: "Outside typical range (0–1200 μmol/L)" }
     ];
 
     const EXAMPLES = {
@@ -847,13 +847,13 @@
         document.title = CONFIG.pageTitle;
         document.getElementById("page-title").textContent = CONFIG.pageTitle;
         const cutPct = (CONFIG.cutoff * 100).toFixed(2);
-        document.getElementById("out-cutoff-line").textContent = `${CONFIG.cutoff.toFixed(4)}（${cutPct}%）`;
-        document.getElementById("out-gauge-cut").textContent = `界值：${cutPct}%`;
+        document.getElementById("out-cutoff-line").textContent = `${CONFIG.cutoff.toFixed(4)} (${cutPct}%)`;
+        document.getElementById("out-gauge-cut").textContent = `Cutoff: ${cutPct}%`;
         document.getElementById("out-gauge-tick").style.left = `${(CONFIG.cutoff * 100).toFixed(3)}%`;
         document.querySelector(".gauge-seg-low").style.flex = String(CONFIG.cutoff * 100);
         document.querySelector(".gauge-seg-high").style.flex = String((1 - CONFIG.cutoff) * 100);
         document.getElementById("out-risk-rule").innerHTML =
-            `<strong>判定规则：</strong>预测概率 ≥ ${CONFIG.cutoff}（${cutPct}%）判定为<strong>高危组</strong>；预测概率 &lt; ${CONFIG.cutoff} 判定为<strong>低危组</strong>。`;
+            `<strong>Classification Rule:</strong> Predicted probability ≥ ${CONFIG.cutoff} (${cutPct}%) is classified as <strong>High Risk</strong>; predicted probability &lt; ${CONFIG.cutoff} is classified as <strong>Low Risk</strong>.`;
     }
 
     function calcRatioFromCBC() {
@@ -864,7 +864,7 @@
 
         if (!Number.isFinite(neu) || !Number.isFinite(lym) || !Number.isFinite(plt) || neu < 0 || plt < 0 || lym <= 0) {
             statusEl.style.color = "var(--red-text)";
-            statusEl.textContent = "请输入有效数值（其中淋巴细胞 LYM 必须大于 0）。";
+            statusEl.textContent = "Please enter valid values (Lymphocytes LYM must be greater than 0).";
             return;
         }
 
@@ -880,7 +880,7 @@
         });
 
         statusEl.style.color = "var(--green-text)";
-        statusEl.textContent = `换算完成：NLR = ${nlr.toFixed(2)}，PLR = ${plr.toFixed(2)}，已自动填入下方。`;
+        statusEl.textContent = `Calculated: NLR = ${nlr.toFixed(2)}, PLR = ${plr.toFixed(2)} — populated below.`;
     }
 
     function fillExample(type) {
@@ -906,7 +906,7 @@
         });
         const statusEl = document.getElementById("helper-status");
         statusEl.style.color = "var(--text-sub)";
-        statusEl.textContent = "按 NLR = NEU / LYM、PLR = PLT / LYM 计算（需保证三项单位口径一致）。";
+        statusEl.textContent = "Calculated as NLR = NEU / LYM and PLR = PLT / LYM (ensure consistent cell count units).";
         document.getElementById("result-section").style.display = "none";
     }
 
@@ -965,7 +965,7 @@
         });
 
         document.getElementById("out-contrib-chart").innerHTML = `
-            <svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" role="img" aria-label="六项特征风险贡献柱状图">
+            <svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" role="img" aria-label="Bar chart of feature contributions to risk score">
                 <line x1="${padLeft}" y1="${padTop}" x2="${padLeft}" y2="${padTop + plotH}" stroke="#cbd5e1" stroke-width="1" />
                 <line x1="${padLeft}" y1="${zeroY.toFixed(1)}" x2="${width - padRight}" y2="${zeroY.toFixed(1)}" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3" />
                 <text x="${padLeft - 8}" y="${padTop + 6}" text-anchor="end" font-size="11" fill="#6b7280">+${bound.toFixed(1)}</text>
@@ -1015,18 +1015,18 @@
 
         if (res.isHigh) {
             riskCard.className = "risk-card tier-high";
-            document.getElementById("out-risk-title").textContent = "当前分层：高危组";
-            badgeEl.textContent = "达到或高于判定界值";
+            document.getElementById("out-risk-title").textContent = "Current Stratum: High Risk";
+            badgeEl.textContent = "At or Above Cutoff";
             badgeEl.className = "badge badge-danger";
             document.getElementById("out-risk-compare").innerHTML =
-                `<strong>判定依据：</strong>当前预测概率（${probPct}）高于或等于分层界值 ${cutPct}（高出 ${Math.abs(Number(res.diffPct)).toFixed(2)} 个百分点），归入<strong>高危组</strong>。`;
+                `<strong>Classification Basis:</strong> Predicted probability (${probPct}) is at or above the cutoff of ${cutPct} (+${Math.abs(Number(res.diffPct)).toFixed(2)} percentage points), assigned to the <strong>High-Risk</strong> group.`;
         } else {
             riskCard.className = "risk-card tier-low";
-            document.getElementById("out-risk-title").textContent = "当前分层：低危组";
-            badgeEl.textContent = "低于判定界值";
+            document.getElementById("out-risk-title").textContent = "Current Stratum: Low Risk";
+            badgeEl.textContent = "Below Cutoff";
             badgeEl.className = "badge badge-ok";
             document.getElementById("out-risk-compare").innerHTML =
-                `<strong>判定依据：</strong>当前预测概率（${probPct}）低于分层界值 ${cutPct}（低 ${Math.abs(Number(res.diffPct)).toFixed(2)} 个百分点），归入<strong>低危组</strong>。`;
+                `<strong>Classification Basis:</strong> Predicted probability (${probPct}) is below the cutoff of ${cutPct} (-${Math.abs(Number(res.diffPct)).toFixed(2)} percentage points), assigned to the <strong>Low-Risk</strong> group.`;
         }
 
         document.getElementById("out-gauge-pin").style.left = res.gaugePct.toFixed(2) + "%";
@@ -1039,11 +1039,11 @@
             const val = rawData[m.key];
             const beta = CONFIG.coef[m.key];
             const dirBadge = beta >= 0
-                ? `<span class="tip-high">风险上升因素</span>`
-                : `<span class="tip-low">风险下降因素</span>`;
+                ? `<span class="tip-high">Risk-increasing factor</span>`
+                : `<span class="tip-low">Risk-reducing factor</span>`;
             const extBadge = m.isExt(val)
-                ? `<span class="tip-range">核对提醒：${m.extMsg}</span>`
-                : `<span class="tip-normal">数值处于常见区间</span>`;
+                ? `<span class="tip-range">Verification notice: ${m.extMsg}</span>`
+                : `<span class="tip-normal">Within typical range</span>`;
 
             const tr = document.createElement("tr");
             tr.innerHTML =
